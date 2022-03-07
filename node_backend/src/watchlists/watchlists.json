@@ -1,0 +1,30 @@
+{
+  "version": 1.0,
+  "tabs": {
+    "sp500": {
+      "display": "S&P 500 Listings",
+      "name": "sp500",
+      "url": "https://sketchbrew.com/watchlists/sp500"
+    },
+    "liquid": {
+      "display": "Highly Liquid Symbols",
+      "name": "liquid",
+      "url": "https://sketchbrew.com/watchlists/top-liquid"
+    },
+    "etf": {
+      "display": "SPDR Sector ETF Rankings",
+      "name": "etf",
+      "url": "https://sketchbrew.com/watchlists/etf-momentum"
+    },
+    "momentum": {
+      "display": "S&P 500 Under SMA200",
+      "name": "momentum",
+      "url": "https://sketchbrew.com/watchlists/sma-momentum"
+    },
+    "puts": {
+      "display": "Top S&P 500 Puts",
+      "name": "puts",
+      "url": "https://sketchbrew.com/watchlists/sp500-puts"
+    }
+  }
+}

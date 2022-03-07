@@ -1,0 +1,373 @@
+{
+  "data": [
+    {
+      "symbol": "VIAC",
+      "expiration": "2022-03-18",
+      "strike": 32.5,
+      "lastPrice": 2.52,
+      "openInterest": 5303,
+      "priceChange": 0.18000007,
+      "delta": -0.3109415595137738,
+      "impVol": 101.806640625,
+      "ror": 0.07753846153846154
+    },
+    {
+      "symbol": "COP",
+      "expiration": "2022-03-18",
+      "strike": 80.0,
+      "lastPrice": 6.05,
+      "openInterest": 73,
+      "priceChange": -0.33999968,
+      "delta": -0.2979802406502999,
+      "impVol": 103.6376953125,
+      "ror": 0.075625
+    },
+    {
+      "symbol": "VLO",
+      "expiration": "2022-03-18",
+      "strike": 80.0,
+      "lastPrice": 5.76,
+      "openInterest": 342,
+      "priceChange": 0.12000036,
+      "delta": -0.30798726563210277,
+      "impVol": 96.6796875,
+      "ror": 0.072
+    },
+    {
+      "symbol": "SEDG",
+      "expiration": "2022-03-18",
+      "strike": 240.0,
+      "lastPrice": 14.8,
+      "openInterest": 782,
+      "priceChange": -6.0199995,
+      "delta": -0.3135246809540776,
+      "impVol": 83.49609375,
+      "ror": 0.06166666666666667
+    },
+    {
+      "symbol": "MRNA",
+      "expiration": "2022-03-18",
+      "strike": 135.0,
+      "lastPrice": 7.54,
+      "openInterest": 418,
+      "priceChange": -3.83,
+      "delta": -0.2815470563651651,
+      "impVol": 85.5712890625,
+      "ror": 0.055851851851851854
+    },
+    {
+      "symbol": "NVDA",
+      "expiration": "2022-04-01",
+      "strike": 245.0,
+      "lastPrice": 13.5,
+      "openInterest": 37,
+      "priceChange": -9.75,
+      "delta": -0.3190116546351057,
+      "impVol": 62.01171875,
+      "ror": 0.05510204081632653
+    },
+    {
+      "symbol": "CCL",
+      "expiration": "2022-04-01",
+      "strike": 20.5,
+      "lastPrice": 1.08,
+      "openInterest": 39,
+      "priceChange": -0.06999993,
+      "delta": -0.28490218257227984,
+      "impVol": 66.89453125,
+      "ror": 0.0526829268292683
+    },
+    {
+      "symbol": "IT",
+      "expiration": "2022-03-18",
+      "strike": 270.0,
+      "lastPrice": 14.2,
+      "openInterest": 186,
+      "priceChange": 0.0,
+      "delta": -0.29611841157347896,
+      "impVol": 77.63671875,
+      "ror": 0.05259259259259259
+    },
+    {
+      "symbol": "NVDA",
+      "expiration": "2022-03-25",
+      "strike": 245.0,
+      "lastPrice": 12.55,
+      "openInterest": 449,
+      "priceChange": -9.4800005,
+      "delta": -0.31468122525569553,
+      "impVol": 64.361572265625,
+      "ror": 0.05122448979591837
+    },
+    {
+      "symbol": "NVDA",
+      "expiration": "2022-04-01",
+      "strike": 240.0,
+      "lastPrice": 12.25,
+      "openInterest": 100,
+      "priceChange": -8.5,
+      "delta": -0.28983266402199537,
+      "impVol": 64.117431640625,
+      "ror": 0.051041666666666666
+    },
+    {
+      "symbol": "OXY",
+      "expiration": "2022-03-25",
+      "strike": 37.0,
+      "lastPrice": 1.88,
+      "openInterest": 71,
+      "priceChange": 0.23000002,
+      "delta": -0.31967788793357477,
+      "impVol": 62.98828125,
+      "ror": 0.050810810810810805
+    },
+    {
+      "symbol": "TSLA",
+      "expiration": "2022-04-01",
+      "strike": 845.0,
+      "lastPrice": 41.4,
+      "openInterest": 30,
+      "priceChange": -11.949997,
+      "delta": -0.29992773355658536,
+      "impVol": 59.814453125,
+      "ror": 0.04899408284023669
+    },
+    {
+      "symbol": "PENN",
+      "expiration": "2022-03-25",
+      "strike": 46.0,
+      "lastPrice": 2.25,
+      "openInterest": 32,
+      "priceChange": -0.32999992,
+      "delta": -0.3072875971052811,
+      "impVol": 63.4765625,
+      "ror": 0.04891304347826087
+    },
+    {
+      "symbol": "BKNG",
+      "expiration": "2022-03-18",
+      "strike": 2450.0,
+      "lastPrice": 119.44,
+      "openInterest": 36,
+      "priceChange": 0.0,
+      "delta": -0.3188853340851915,
+      "impVol": 67.37136840820312,
+      "ror": 0.048751020408163266
+    },
+    {
+      "symbol": "QCOM",
+      "expiration": "2022-03-25",
+      "strike": 160.0,
+      "lastPrice": 7.72,
+      "openInterest": 104,
+      "priceChange": 0.0,
+      "delta": -0.31102804678338736,
+      "impVol": 61.8896484375,
+      "ror": 0.04825
+    },
+    {
+      "symbol": "TSLA",
+      "expiration": "2022-04-01",
+      "strike": 850.0,
+      "lastPrice": 41.0,
+      "openInterest": 86,
+      "priceChange": -20.02,
+      "delta": -0.3062092798801759,
+      "impVol": 57.80029296875,
+      "ror": 0.04823529411764706
+    },
+    {
+      "symbol": "CCL",
+      "expiration": "2022-03-25",
+      "strike": 21.0,
+      "lastPrice": 1.0,
+      "openInterest": 5046,
+      "priceChange": -0.52,
+      "delta": -0.3063705862218996,
+      "impVol": 62.5,
+      "ror": 0.047619047619047616
+    },
+    {
+      "symbol": "TSLA",
+      "expiration": "2022-04-01",
+      "strike": 840.0,
+      "lastPrice": 39.9,
+      "openInterest": 39,
+      "priceChange": -11.139999,
+      "delta": -0.29089100612303553,
+      "impVol": 60.1806640625,
+      "ror": 0.0475
+    },
+    {
+      "symbol": "AAL",
+      "expiration": "2022-03-25",
+      "strike": 17.5,
+      "lastPrice": 0.81,
+      "openInterest": 138,
+      "priceChange": -0.45999998,
+      "delta": -0.31407167998241087,
+      "impVol": 59.08203125,
+      "ror": 0.04628571428571429
+    },
+    {
+      "symbol": "NVDA",
+      "expiration": "2022-03-25",
+      "strike": 240.0,
+      "lastPrice": 10.9,
+      "openInterest": 185,
+      "priceChange": -8.48,
+      "delta": -0.2814361665818892,
+      "impVol": 64.94140625,
+      "ror": 0.04541666666666667
+    },
+    {
+      "symbol": "DVN",
+      "expiration": "2022-03-18",
+      "strike": 47.0,
+      "lastPrice": 2.09,
+      "openInterest": 451,
+      "priceChange": 0.119999886,
+      "delta": -0.2907933833263048,
+      "impVol": 68.603515625,
+      "ror": 0.044468085106382976
+    },
+    {
+      "symbol": "AMD",
+      "expiration": "2022-03-25",
+      "strike": 112.0,
+      "lastPrice": 4.96,
+      "openInterest": 92,
+      "priceChange": -2.54,
+      "delta": -0.30128449399977875,
+      "impVol": 59.50927734375,
+      "ror": 0.04428571428571428
+    },
+    {
+      "symbol": "TSLA",
+      "expiration": "2022-03-25",
+      "strike": 855.0,
+      "lastPrice": 37.8,
+      "openInterest": 46,
+      "priceChange": -22.59,
+      "delta": -0.30807371910120795,
+      "impVol": 57.9833984375,
+      "ror": 0.04421052631578947
+    },
+    {
+      "symbol": "ALGN",
+      "expiration": "2022-03-18",
+      "strike": 490.0,
+      "lastPrice": 21.4,
+      "openInterest": 27,
+      "priceChange": 0.0,
+      "delta": -0.30840237957765126,
+      "impVol": 63.4765625,
+      "ror": 0.0436734693877551
+    },
+    {
+      "symbol": "NVDA",
+      "expiration": "2022-03-18",
+      "strike": 245.0,
+      "lastPrice": 10.66,
+      "openInterest": 7752,
+      "priceChange": -10.09,
+      "delta": -0.3039401341924346,
+      "impVol": 64.300537109375,
+      "ror": 0.043510204081632656
+    },
+    {
+      "symbol": "OXY",
+      "expiration": "2022-03-18",
+      "strike": 37.0,
+      "lastPrice": 1.6,
+      "openInterest": 1676,
+      "priceChange": 0.18000007,
+      "delta": -0.3084781413222349,
+      "impVol": 62.5,
+      "ror": 0.043243243243243246
+    },
+    {
+      "symbol": "ALGN",
+      "expiration": "2022-03-18",
+      "strike": 480.0,
+      "lastPrice": 20.7,
+      "openInterest": 79,
+      "priceChange": 0.0,
+      "delta": -0.2816930936908606,
+      "impVol": 69.091796875,
+      "ror": 0.043125
+    },
+    {
+      "symbol": "DXCM",
+      "expiration": "2022-03-18",
+      "strike": 390.0,
+      "lastPrice": 16.8,
+      "openInterest": 54,
+      "priceChange": 0.0,
+      "delta": -0.3173680927643705,
+      "impVol": 60.791015625,
+      "ror": 0.04307692307692308
+    },
+    {
+      "symbol": "SBNY",
+      "expiration": "2022-03-18",
+      "strike": 320.0,
+      "lastPrice": 13.7,
+      "openInterest": 90.0,
+      "priceChange": 0.0,
+      "delta": -0.3184753370716948,
+      "impVol": 60.302734375,
+      "ror": 0.042812499999999996
+    },
+    {
+      "symbol": "TSLA",
+      "expiration": "2022-03-25",
+      "strike": 850.0,
+      "lastPrice": 36.16,
+      "openInterest": 186,
+      "priceChange": -18.84,
+      "delta": -0.29763322097856604,
+      "impVol": 58.2275390625,
+      "ror": 0.04254117647058823
+    }
+  ],
+  "updated": "2022-02-15 21:48:56.413327",
+  "source": "Yahoo Finance",
+  "columns": [
+    {
+      "display": "Expiration",
+      "name": "expiration",
+      "type": "date",
+      "showOnMobile": true,
+      "numeric": false
+    },
+    {
+      "display": "Strike",
+      "name": "strike",
+      "type": "price",
+      "showOnMobile": true,
+      "numeric": true
+    },
+    {
+      "display": "Last Price",
+      "name": "lastPrice",
+      "type": "price",
+      "showOnMobile": true,
+      "numeric": true
+    },
+    {
+      "display": "Delta",
+      "name": "delta",
+      "type": "int",
+      "showOnMobile": true,
+      "numeric": true
+    },
+    {
+      "display": "Return on Risk",
+      "name": "ror",
+      "type": "percentage",
+      "showOnMobile": true,
+      "numeric": true
+    }
+  ]
+}

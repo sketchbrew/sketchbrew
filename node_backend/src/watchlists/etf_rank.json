@@ -1,0 +1,24 @@
+{
+  "data": [
+    { "symbol": "XLE", "gain": 0.43301978974233224 },
+    { "symbol": "XLRE", "gain": 0.30707240525015633 },
+    { "symbol": "XLK", "gain": 0.2487844050917165 },
+    { "symbol": "XLP", "gain": 0.23043194753209645 },
+    { "symbol": "XLF", "gain": 0.2302255475679895 },
+    { "symbol": "XLU", "gain": 0.22340880288251422 },
+    { "symbol": "XLV", "gain": 0.18262133098045433 },
+    { "symbol": "XLB", "gain": 0.16900980206095373 },
+    { "symbol": "XLY", "gain": 0.15466551386350275 },
+    { "symbol": "XLI", "gain": 0.12659360240017925 },
+    { "symbol": "XLC", "gain": 0.04085122202734368 }
+  ],
+  "updated": "2022-02-01 21:42:24.680695",
+  "columns": [
+    {
+      "display": "Gain",
+      "name": "gain",
+      "type": "percentage",
+      "showOnMobile": true
+    }
+  ]
+}
