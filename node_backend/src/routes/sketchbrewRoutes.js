@@ -30,7 +30,44 @@ router.post('/room/:id/add', async (req, res) => {
   const filter = { id: req.params.id.toUpperCase() };
   const room = await Room.findOne(filter);
   const video = req.body;
+  if (room.videos.length === 0) {
+    video.status = 'playing';
+  } else {
+    video.status = 'queued';
+  }
   room.videos.push(video);
+  await room.save();
+  res.send(room);
+});
+
+router.get('/room/:id/get-next', async (req, res) => {
+  const filter = { id: req.params.id.toUpperCase() };
+  const room = await Room.findOne(filter);
+
+  const currentVid = room.videos.find((v) => v.status === 'playing');
+  const nextVid = room.videos.find((v) => v.status === 'queued');
+
+  currentVid.status = 'played';
+  nextVid.status = 'playing';
+  room.save();
+  res.send('ok');
+});
+
+router.get('/room/:id/:video', async (req, res) => {
+  const filter = { id: req.params.id.toUpperCase() };
+  const room = await Room.findOne(filter);
+
+  let found = false;
+  room.videos.forEach((vid) => {
+    if (vid.id === req.params.video) {
+      vid.status = 'playing';
+      found = true;
+    } else if (found) {
+      vid.status = 'queued';
+    } else {
+      vid.status = 'played';
+    }
+  });
   await room.save();
   res.send(room);
 });
@@ -38,6 +75,13 @@ router.post('/room/:id/add', async (req, res) => {
 router.get('/search/:terms', async (req, res) => {
   const baseUrl = 'https://youtube.com/results?search_query=';
   const url = baseUrl + encodeURIComponent(req.params.terms);
+  const fields = [
+    'videoId',
+    'title',
+    'lengthText',
+    'viewCountText',
+    'thumbnail',
+  ];
   const results = [];
   axios.get(url).then((data) => {
     const html = data.data;
@@ -52,16 +96,19 @@ router.get('/search/:terms', async (req, res) => {
     videos.forEach((item) => {
       if (Object.keys(item).includes('videoRenderer')) {
         const vid = item.videoRenderer;
-        results.push({
-          id: vid.videoId,
-          title: vid.title.runs[0].text,
-          duration: vid.lengthText.simpleText,
-          views: vid.viewCountText.simpleText,
-          thumnailUrl: vid.thumbnail.thumbnails[0].url,
-        });
+        console.log(vid);
+        if (fields.every((f) => Object.keys(vid).includes(f))) {
+          results.push({
+            id: vid.videoId,
+            title: vid.title.runs[0].text,
+            length: vid.lengthText.simpleText,
+            views: vid.viewCountText.simpleText,
+            thumbnailUrl: vid.thumbnail.thumbnails[0].url,
+          });
+        }
       }
     });
-    res.send(results.slice(0, 3));
+    res.send(results.slice(0, 5));
   });
 });
 

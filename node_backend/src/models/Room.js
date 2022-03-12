@@ -1,11 +1,12 @@
 const mongoose = require('mongoose');
 
 const videoSchema = mongoose.Schema({
-  url: String,
+  id: String,
   title: String,
   length: String,
   thumbnailUrl: String,
   views: String,
+  status: String,
 });
 
 const schema = mongoose.Schema({
