@@ -4,8 +4,8 @@ const bodyParser = require('body-parser');
 const cors = require('cors');
 const documentationRoutes = require('./routes/documentationRoutes');
 const watchlistRoutes = require('./routes/watchlistRoutes');
-const postRoutes = require('./routes/postRoutes');
 const tickerRoutes = require('./routes/tickerRoutes');
+const sketchRoutes = require('./routes/sketchbrewRoutes');
 
 mongoose
   .connect(
@@ -22,8 +22,8 @@ mongoose
 
     app.use('/', documentationRoutes);
     app.use('/watchlists', watchlistRoutes);
-    app.use('/posts', postRoutes);
     app.use('/tickers', tickerRoutes);
+    app.use('/sketchbrew', sketchRoutes);
 
     app.listen(port, () => {
       console.log(`app runnning on port ${port}`);
