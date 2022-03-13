@@ -48,7 +48,10 @@ router.get('/room/:id/get-next', async (req, res) => {
   const nextVid = room.videos.find((v) => v.status === 'queued');
 
   currentVid.status = 'played';
-  nextVid.status = 'playing';
+  if (nextVid) {
+    nextVid.status = 'playing';
+  }
+
   room.save();
   res.send('ok');
 });
@@ -96,7 +99,6 @@ router.get('/search/:terms', async (req, res) => {
     videos.forEach((item) => {
       if (Object.keys(item).includes('videoRenderer')) {
         const vid = item.videoRenderer;
-        console.log(vid);
         if (fields.every((f) => Object.keys(vid).includes(f))) {
           results.push({
             id: vid.videoId,
