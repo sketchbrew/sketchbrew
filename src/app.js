@@ -6,6 +6,7 @@ const documentationRoutes = require('./routes/documentationRoutes');
 const watchlistRoutes = require('./routes/watchlistRoutes');
 const tickerRoutes = require('./routes/tickerRoutes');
 const sketchRoutes = require('./routes/sketchbrewRoutes');
+const stockSpikeRoutes = require('./routes/stock-spike/routes');
 
 mongoose
   .connect(
@@ -18,14 +19,13 @@ mongoose
     const app = express();
     app.use(cors());
     app.use(bodyParser.json());
-    const port = 8000;
+    const port = process.env.PORT || 8000;
 
     app.use('/', documentationRoutes);
-    app.use('/watchlists', watchlistRoutes);
-    app.use('/tickers', tickerRoutes);
     app.use('/sketchbrew', sketchRoutes);
+    app.use('/api/v1/stock-spike', stockSpikeRoutes);
 
-    app.listen(process.env.PORT || 5000, () => {
-      console.log(`app runnning on port ${process.env.PORT || 5000}`);
+    app.listen(port, () => {
+      console.log(`app runnning on port ${port}`);
     });
   });
