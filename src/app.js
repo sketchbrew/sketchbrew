@@ -25,7 +25,7 @@ mongoose
     app.use('/tickers', tickerRoutes);
     app.use('/sketchbrew', sketchRoutes);
 
-    app.listen(port, () => {
-      console.log(`app runnning on port ${port}`);
+    app.listen(process.env.PORT || 5000, () => {
+      console.log(`app runnning on port ${process.env.PORT || 5000}`);
     });
   });
