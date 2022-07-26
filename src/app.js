@@ -3,8 +3,6 @@ const mongoose = require('mongoose');
 const bodyParser = require('body-parser');
 const cors = require('cors');
 const documentationRoutes = require('./routes/documentationRoutes');
-const watchlistRoutes = require('./routes/watchlistRoutes');
-const tickerRoutes = require('./routes/tickerRoutes');
 const sketchRoutes = require('./routes/sketchbrewRoutes');
 const stockSpikeRoutes = require('./routes/stock-spike/routes');
 
