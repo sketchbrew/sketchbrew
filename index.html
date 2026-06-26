@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sketchbrew — technology solutions for manufacturers</title>
+  <meta name="description" content="sketchbrew is a consulting studio building quality-driven technology for manufacturers — led by a team with a decade on the factory floor and deep expertise in ISO 9001 quality management and traceability." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fbf7f1;
+      --bg-alt: #f3ece1;
+      --ink: #20180f;
+      --ink-soft: #5c5043;
+      --brew: #b5532a;
+      --brew-dark: #8f3d1c;
+      --cream: #fffdf9;
+      --line: #e6dccc;
+      --radius: 16px;
+      --maxw: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 500;
+      line-height: 1.1;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- Nav ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(251, 247, 241, 0.85);
+      backdrop-filter: saturate(180%) blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Fraunces", serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .brand .mark {
+      width: 30px; height: 30px;
+      display: grid; place-items: center;
+      background: var(--brew);
+      color: var(--cream);
+      border-radius: 9px;
+      font-size: 1rem;
+      transform: rotate(-6deg);
+    }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover { color: var(--brew); }
+    .btn {
+      display: inline-block;
+      background: var(--brew);
+      color: var(--cream);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 11px 20px;
+      border-radius: 999px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover { background: var(--brew-dark); transform: translateY(-1px); }
+    .btn.ghost {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .btn.ghost:hover { background: var(--cream); border-color: var(--brew); color: var(--brew); }
+    @media (max-width: 720px) { .nav-links a:not(.btn) { display: none; } }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 96px 0 72px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brew);
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      margin: 24px 0 0;
+      max-width: 16ch;
+    }
+    .hero h1 em { font-style: italic; color: var(--brew); }
+    .hero p.lead {
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      color: var(--ink-soft);
+      max-width: 56ch;
+      margin: 24px 0 0;
+    }
+    .hero-cta { display: flex; gap: 14px; margin-top: 36px; flex-wrap: wrap; }
+    .proof {
+      margin-top: 56px;
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+    }
+    .proof b {
+      display: block;
+      font-family: "Fraunces", serif;
+      font-size: 1.8rem;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* ---------- Sections ---------- */
+    section { padding: 80px 0; }
+    .section-head { max-width: 60ch; margin-bottom: 48px; }
+    .section-head .kicker {
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--brew);
+    }
+    .section-head h2 {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      margin-top: 12px;
+    }
+    .section-head p { color: var(--ink-soft); font-size: 1.1rem; margin-top: 14px; }
+
+    .alt { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+    /* ---------- Services ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 30px 28px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px -22px rgba(143, 61, 28, 0.35);
+      border-color: #ddc9b3;
+    }
+    .card .ico {
+      width: 46px; height: 46px;
+      display: grid; place-items: center;
+      background: var(--bg-alt);
+      border-radius: 12px;
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+    }
+    .card h3 { font-size: 1.35rem; margin-bottom: 10px; }
+    .card p { color: var(--ink-soft); margin: 0; font-size: 0.98rem; }
+
+    /* ---------- Process ---------- */
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    @media (max-width: 860px) { .steps { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
+    .step .num {
+      font-family: "Fraunces", serif;
+      font-size: 2.4rem;
+      color: var(--brew);
+      font-weight: 600;
+      line-height: 1;
+    }
+    .step h3 { font-size: 1.2rem; margin: 12px 0 8px; }
+    .step p { color: var(--ink-soft); margin: 0; font-size: 0.95rem; }
+
+    /* ---------- Products (placeholder) ---------- */
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    @media (max-width: 860px) { .product-grid { grid-template-columns: 1fr; } }
+    .product-ph {
+      border: 1px dashed #d8c7b0;
+      border-radius: var(--radius);
+      background: repeating-linear-gradient(135deg, var(--cream), var(--cream) 12px, #f8f1e7 12px, #f8f1e7 24px);
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px;
+      color: var(--ink-soft);
+    }
+    .product-ph .badge {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--brew); background: var(--bg-alt); border: 1px solid var(--line);
+      padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .product-ph h3 { font-size: 1.25rem; color: var(--ink); }
+    .product-ph p { margin: 8px 0 0; font-size: 0.95rem; }
+
+    /* ---------- CTA ---------- */
+    .cta-band {
+      background: var(--ink);
+      color: var(--cream);
+      border-radius: 24px;
+      padding: 64px 48px;
+      text-align: center;
+    }
+    .cta-band h2 { font-size: clamp(2rem, 4vw, 3rem); color: var(--cream); }
+    .cta-band p { color: #cdc1b0; max-width: 50ch; margin: 16px auto 32px; font-size: 1.1rem; }
+    .cta-band .btn { background: var(--brew); }
+    .cta-band .btn:hover { background: var(--brew-dark); }
+
+    /* ---------- Footer ---------- */
+    footer {
+      padding: 56px 0 40px;
+      border-top: 1px solid var(--line);
+      margin-top: 40px;
+    }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+    }
+    .foot a { color: var(--ink-soft); text-decoration: none; }
+    .foot a:hover { color: var(--brew); }
+    .foot-links { display: flex; gap: 24px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#top">
+          <span class="mark">☕</span> sketchbrew
+        </a>
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#products">Products</a>
+          <a href="#process">Process</a>
+          <a href="#about">About</a>
+          <a class="btn" href="#contact">Start a project</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">◦ Technology solutions for manufacturing</span>
+        <h1>Quality-driven software for the people who <em>make</em> things.</h1>
+        <p class="lead">
+          sketchbrew builds technology for manufacturers — from the factory
+          floor to the cloud. We pair real manufacturing experience with deep
+          expertise in ISO 9001 quality management, so the systems you run are
+          both practical and audit-ready.
+        </p>
+        <div class="hero-cta">
+          <a class="btn" href="#contact">Book a free intro call</a>
+          <a class="btn ghost" href="#services">See how we help →</a>
+        </div>
+        <div class="proof">
+          <div><b>10+ yrs</b> on the manufacturing floor</div>
+          <div><b>ISO 9001</b> quality systems expertise</div>
+          <div><b>OT&nbsp;+&nbsp;IT</b> fluent, end to end</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">What we do</span>
+          <h2>Built for the floor, ready for the auditor.</h2>
+          <p>We help manufacturers modernize how they run — connecting machines, data, and people without compromising on quality or compliance. Engage us for the whole journey or just the part you're stuck on.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="ico">🏭</div>
+            <h3>Shop-Floor Software</h3>
+            <p>Custom MES, production tracking, and operator tools designed around how your line actually works — not a generic template.</p>
+          </div>
+          <div class="card">
+            <div class="ico">🔌</div>
+            <h3>OT / IT Integration</h3>
+            <p>Connect PLCs, sensors, and machines to your ERP and cloud, so data flows from the floor to the front office in real time.</p>
+          </div>
+          <div class="card">
+            <div class="ico">📋</div>
+            <h3>ISO 9001 Excellence</h3>
+            <p>Software that builds quality management into daily work — digital traceability, document control, and audit-ready records that keep you compliant and certification-ready.</p>
+          </div>
+          <div class="card">
+            <div class="ico">📊</div>
+            <h3>Data &amp; Analytics</h3>
+            <p>Turn machine and process data into dashboards and OEE metrics that tell you what to fix and where you're losing money.</p>
+          </div>
+          <div class="card">
+            <div class="ico">🤖</div>
+            <h3>Automation &amp; AI</h3>
+            <p>Practical automation and AI — from predictive maintenance to quality inspection — applied where it pays off on the line.</p>
+          </div>
+          <div class="card">
+            <div class="ico">🧭</div>
+            <h3>Fractional CTO</h3>
+            <p>Senior technical guidance on architecture, vendors, and quality trade-offs — without the full-time hire.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="alt">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Products</span>
+          <h2>Tools we're brewing.</h2>
+          <p>Alongside client work, we're building our own products for manufacturers. They're on the way — check back soon.</p>
+        </div>
+        <div class="product-grid">
+          <div class="product-ph">
+            <span class="badge">Coming soon</span>
+            <h3>Product One</h3>
+            <p>Details landing here shortly.</p>
+          </div>
+          <div class="product-ph">
+            <span class="badge">Coming soon</span>
+            <h3>Product Two</h3>
+            <p>Details landing here shortly.</p>
+          </div>
+          <div class="product-ph">
+            <span class="badge">In the works</span>
+            <h3>Want early access?</h3>
+            <p><a href="mailto:joe@sketchbrew.com?subject=Early%20access" style="color:var(--brew);font-weight:600;text-decoration:none;">Get on the list →</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">How we work</span>
+          <h2>Sketch. Brew. Ship.</h2>
+          <p>A simple loop that keeps things moving and keeps you in the room for every decision.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <div class="num">01</div>
+            <h3>Sketch</h3>
+            <p>We dig into the problem, map the idea, and agree on what "done" looks like.</p>
+          </div>
+          <div class="step">
+            <div class="num">02</div>
+            <h3>Brew</h3>
+            <p>Design and build in tight weekly cycles, with something to look at every Friday.</p>
+          </div>
+          <div class="step">
+            <div class="num">03</div>
+            <h3>Ship</h3>
+            <p>We launch to production, measure what matters, and harden the rough edges.</p>
+          </div>
+          <div class="step">
+            <div class="num">04</div>
+            <h3>Iterate</h3>
+            <p>Real usage drives the next round — we refine, extend, and hand off cleanly.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="kicker">Who we are</span>
+          <h2>We loved making things. We didn't love everything it took to make them.</h2>
+          <p>
+            We spent over a decade in manufacturing, and we loved it — the
+            craft, the machines, the satisfaction of building something real.
+            What we didn't love was all the friction around the work: the
+            spreadsheets duct-taped to processes, the data trapped on the floor,
+            the systems that fought you instead of helping. So we went and
+            learned to fix it, spending our software careers building quality
+            management and traceability systems for regulated industries.
+          </p>
+          <p>
+            sketchbrew is what came out of that: technology built by people who
+            know what a production line demands and what it takes to keep
+            quality systems compliant and audit-ready. We stay deliberately small, which means the
+            people you meet are the people who do the work — no account managers,
+            no juniors on your dime, just straight answers and software that
+            ships.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="cta-band">
+          <h2>Got an idea worth brewing?</h2>
+          <p>Tell us what you're building. We'll come back within a day with honest thoughts and a sketch of how we'd help.</p>
+          <a class="btn" href="mailto:joe@sketchbrew.com?subject=New%20project%20inquiry">joe@sketchbrew.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>© <span id="year"></span> sketchbrew — ideas, brewed into product.</div>
+        <div class="foot-links">
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="mailto:joe@sketchbrew.com">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
