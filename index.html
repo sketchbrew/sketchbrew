@@ -11,14 +11,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fbf7f1;
-      --bg-alt: #f3ece1;
-      --ink: #20180f;
-      --ink-soft: #5c5043;
-      --brew: #b5532a;
-      --brew-dark: #8f3d1c;
-      --cream: #fffdf9;
-      --line: #e6dccc;
+      --bg: #faf5f2;
+      --bg-alt: #f0e5e2;
+      --ink: #1f1614;
+      --ink-soft: #5d4d49;
+      --brew: #a23347;
+      --brew-dark: #7e2334;
+      --cream: #fffcfb;
+      --line: #e7d8d4;
       --radius: 16px;
       --maxw: 1080px;
     }
@@ -95,6 +95,8 @@
       transition: color 0.15s ease;
     }
     .nav-links a:hover { color: var(--brew); }
+    .nav-links a.btn { color: var(--cream); }
+    .nav-links a.btn:hover { color: var(--cream); }
     .btn {
       display: inline-block;
       background: var(--brew);
@@ -191,8 +193,8 @@
     }
     .card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 18px 40px -22px rgba(143, 61, 28, 0.35);
-      border-color: #ddc9b3;
+      box-shadow: 0 18px 40px -22px rgba(126, 35, 52, 0.35);
+      border-color: #e0cbc6;
     }
     .card .ico {
       width: 46px; height: 46px;
@@ -223,9 +225,9 @@
     .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
     @media (max-width: 860px) { .product-grid { grid-template-columns: 1fr; } }
     .product-ph {
-      border: 1px dashed #d8c7b0;
+      border: 1px dashed #ddc2bc;
       border-radius: var(--radius);
-      background: repeating-linear-gradient(135deg, var(--cream), var(--cream) 12px, #f8f1e7 12px, #f8f1e7 24px);
+      background: repeating-linear-gradient(135deg, var(--cream), var(--cream) 12px, #f5e9e5 12px, #f5e9e5 24px);
       min-height: 200px;
       display: flex;
       flex-direction: column;
