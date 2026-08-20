@@ -8,282 +8,542 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Saira+Condensed:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* ============================================================
+       sketchbrew — drawing sheet
+       Two inks on drafting paper: graphite and redline.
+       ============================================================ */
     :root {
-      --bg: #faf5f2;
-      --bg-alt: #f0e5e2;
-      --ink: #1f1614;
-      --ink-soft: #5d4d49;
-      --brew: #a23347;
-      --brew-dark: #7e2334;
-      --cream: #fffcfb;
-      --line: #e7d8d4;
-      --radius: 16px;
-      --maxw: 1080px;
+      --ground:    #d9dce0;   /* the desk the sheet lies on */
+      --sheet:     #f2f3f5;   /* drafting paper */
+      --panel:     #fafbfb;   /* cell fill */
+      --ink:       #14181c;   /* graphite */
+      --ink-2:     #545c65;   /* soft graphite */
+      --ink-3:     #656d76;   /* annotation grey */
+      --line:      #c8ced4;   /* hairline */
+      --line-soft: #e0e4e8;   /* construction line */
+      --red:       #b0212a;   /* redline pencil */
+      --red-wash:  rgba(176, 33, 42, 0.07);
+
+      --sheet-w:  1180px;
+      --pad:      clamp(20px, 5vw, 64px);
+
+      --display: "Saira Condensed", "Arial Narrow", sans-serif;
+      --body:    "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+      --mono:    "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--ground);
       color: var(--ink);
-      background: var(--bg);
-      line-height: 1.6;
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
+
+    /* The sheet itself, laid on the desk. */
+    .sheet {
+      max-width: var(--sheet-w);
+      margin: 0 auto;
+      background: var(--sheet);
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      min-height: 100vh;
+    }
+
+    .wrap { padding-left: var(--pad); padding-right: var(--pad); }
 
     h1, h2, h3 {
-      font-family: "Fraunces", Georgia, serif;
-      font-weight: 500;
-      line-height: 1.1;
+      font-family: var(--display);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 0.94;
+      letter-spacing: 0.005em;
       margin: 0;
-      letter-spacing: -0.01em;
     }
-
+    p { margin: 0; }
     a { color: inherit; }
 
-    .wrap {
-      max-width: var(--maxw);
-      margin: 0 auto;
-      padding: 0 24px;
+    :focus-visible {
+      outline: 2px solid var(--red);
+      outline-offset: 3px;
     }
+
+    /* ---------- Annotation type ---------- */
+    .anno {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+    }
+    .anno .tick { color: var(--red); }
 
     /* ---------- Nav ---------- */
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(251, 247, 241, 0.85);
-      backdrop-filter: saturate(180%) blur(10px);
+      z-index: 30;
+      background: var(--sheet);
       border-bottom: 1px solid var(--line);
     }
     nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 68px;
+      gap: 24px;
+      height: 66px;
     }
     .brand {
-      display: flex;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    /* Third-angle projection symbol — on the title block of every print. */
+    .brand svg { display: block; flex: none; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink-2);
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.12s, border-color 0.12s;
+    }
+    .nav-links a:hover { color: var(--ink); border-bottom-color: var(--red); }
+    @media (max-width: 780px) { .nav-links a:not(.btn) { display: none; } }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-family: "Fraunces", serif;
-      font-size: 1.35rem;
-      font-weight: 600;
+      background: var(--ink);
+      color: #fff;
+      border: 1px solid var(--ink);
       text-decoration: none;
-      letter-spacing: -0.02em;
-    }
-    .brand .mark {
-      width: 30px; height: 30px;
-      display: grid; place-items: center;
-      background: var(--brew);
-      color: var(--cream);
-      border-radius: 9px;
-      font-size: 1rem;
-      transform: rotate(-6deg);
-    }
-    .nav-links { display: flex; gap: 28px; align-items: center; }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--ink-soft);
-      font-size: 0.95rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
       font-weight: 500;
-      transition: color 0.15s ease;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 12px 20px;
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
     }
-    .nav-links a:hover { color: var(--brew); }
-    .nav-links a.btn { color: var(--cream); }
-    .nav-links a.btn:hover { color: var(--cream); }
-    .btn {
-      display: inline-block;
-      background: var(--brew);
-      color: var(--cream);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 11px 20px;
-      border-radius: 999px;
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-    .btn:hover { background: var(--brew-dark); transform: translateY(-1px); }
-    .btn.ghost {
+    .btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
+    /* Restate padding + color: .nav-links a out-specifies .btn on both. */
+    .nav-links a.btn { padding: 12px 20px; color: #fff; border-bottom: 1px solid var(--ink); }
+    .nav-links a.btn:hover { border-bottom-color: var(--red); color: #fff; }
+
+    .btn-quiet {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       background: transparent;
       color: var(--ink);
       border: 1px solid var(--line);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 12px 20px;
+      transition: border-color 0.12s, color 0.12s;
     }
-    .btn.ghost:hover { background: var(--cream); border-color: var(--brew); color: var(--brew); }
-    @media (max-width: 720px) { .nav-links a:not(.btn) { display: none; } }
+    .btn-quiet:hover { border-color: var(--red); color: var(--red); }
+
+    /* ---------- Sections + margin zone marks ---------- */
+    .sec {
+      position: relative;
+      padding-top: clamp(64px, 8vw, 104px);
+      padding-bottom: clamp(64px, 8vw, 104px);
+      border-top: 1px solid var(--line-soft);
+    }
+    .zone {
+      position: absolute;
+      top: clamp(64px, 8vw, 104px);
+      left: 20px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--line);
+      transition: color 0.3s ease;
+      user-select: none;
+    }
+    .zone b { font-weight: 600; color: inherit; margin-bottom: 0.7em; }
+    .sec.in-view .zone { color: var(--ink-3); }
+    .sec.in-view .zone b { color: var(--red); }
+    @media (max-width: 1080px) { .zone { display: none; } }
+
+    .head { max-width: 62ch; }
+    .head h2 {
+      font-size: clamp(1.85rem, 4.4vw, 3rem);
+      margin-top: 14px;
+    }
+    .head p {
+      color: var(--ink-2);
+      font-size: 1.02rem;
+      margin-top: 18px;
+      max-width: 60ch;
+    }
 
     /* ---------- Hero ---------- */
-    .hero { padding: 96px 0 72px; }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--brew);
-      background: var(--bg-alt);
-      border: 1px solid var(--line);
-      padding: 6px 14px;
-      border-radius: 999px;
+    .hero {
+      position: relative;
+      padding-top: clamp(60px, 9vw, 108px);
+      padding-bottom: clamp(56px, 7vw, 88px);
+      overflow: hidden;
     }
+    /* Faint vellum grid — paper tooth, not decoration. */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(20,24,28,0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20,24,28,0.055) 1px, transparent 1px);
+      background-size: 26px 26px;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+      mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+      pointer-events: none;
+    }
+    .hero > .wrap { position: relative; }
+
     .hero h1 {
-      font-size: clamp(2.6rem, 6vw, 4.4rem);
-      margin: 24px 0 0;
-      max-width: 16ch;
+      font-size: clamp(2.7rem, 7.6vw, 5.5rem);
+      line-height: 0.9;
+      letter-spacing: -0.005em;
+      margin: 26px 0 0;
+      max-width: 15ch;
     }
-    .hero h1 em { font-style: italic; color: var(--brew); }
-    .hero p.lead {
-      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
-      color: var(--ink-soft);
+    /* Redline markup on the print. */
+    .scribed { position: relative; white-space: nowrap; }
+    .scribed svg {
+      position: absolute;
+      left: -1%;
+      bottom: 0.055em;
+      width: 102%;
+      height: 0.3em;
+      overflow: visible;
+    }
+    .scribed path {
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 3;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      animation: scribe 0.85s cubic-bezier(0.65, 0, 0.35, 1) 0.5s forwards;
+    }
+    @keyframes scribe { to { stroke-dashoffset: 0; } }
+
+    .lead {
+      font-size: clamp(1.02rem, 1.5vw, 1.15rem);
+      color: var(--ink-2);
       max-width: 56ch;
-      margin: 24px 0 0;
+      margin-top: 26px;
     }
-    .hero-cta { display: flex; gap: 14px; margin-top: 36px; flex-wrap: wrap; }
-    .proof {
-      margin-top: 56px;
-      display: flex;
-      gap: 40px;
-      flex-wrap: wrap;
-      color: var(--ink-soft);
-      font-size: 0.95rem;
-    }
-    .proof b {
-      display: block;
-      font-family: "Fraunces", serif;
-      font-size: 1.8rem;
-      color: var(--ink);
-      font-weight: 600;
-    }
+    .hero-cta { display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
 
-    /* ---------- Sections ---------- */
-    section { padding: 80px 0; }
-    .section-head { max-width: 60ch; margin-bottom: 48px; }
-    .section-head .kicker {
-      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--brew);
-    }
-    .section-head h2 {
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
-      margin-top: 12px;
-    }
-    .section-head p { color: var(--ink-soft); font-size: 1.1rem; margin-top: 14px; }
-
-    .alt { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-
-    /* ---------- Services ---------- */
-    .grid {
+    /* ---------- Dimension callouts (the signature) ---------- */
+    .dims {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0 clamp(24px, 4vw, 52px);
+      margin-top: clamp(56px, 7vw, 84px);
+      max-width: 860px;
     }
-    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--cream);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 30px 28px;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 40px -22px rgba(126, 35, 52, 0.35);
-      border-color: #e0cbc6;
-    }
-    .card .ico {
-      width: 46px; height: 46px;
-      display: grid; place-items: center;
-      background: var(--bg-alt);
-      border-radius: 12px;
-      font-size: 1.4rem;
-      margin-bottom: 18px;
-    }
-    .card h3 { font-size: 1.35rem; margin-bottom: 10px; }
-    .card p { color: var(--ink-soft); margin: 0; font-size: 0.98rem; }
+    @media (max-width: 700px) { .dims { grid-template-columns: 1fr; gap: 30px 0; } }
 
-    /* ---------- Process ---------- */
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-    @media (max-width: 860px) { .steps { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 480px) { .steps { grid-template-columns: 1fr; } }
-    .step .num {
-      font-family: "Fraunces", serif;
-      font-size: 2.4rem;
-      color: var(--brew);
+    .dim-val {
+      font-family: var(--display);
       font-weight: 600;
+      font-size: clamp(1.5rem, 2.6vw, 2.05rem);
       line-height: 1;
+      letter-spacing: 0.01em;
+      margin-bottom: 9px;
     }
-    .step h3 { font-size: 1.2rem; margin: 12px 0 8px; }
-    .step p { color: var(--ink-soft); margin: 0; font-size: 0.95rem; }
+    .dim-line { display: flex; align-items: center; height: 11px; }
+    .dim-line .ext { flex: none; width: 1px; height: 11px; background: var(--line); }
+    .dim-line .bar {
+      flex: 1;
+      height: 1px;
+      background: var(--ink-3);
+      position: relative;
+      transform-origin: left center;
+      transform: scaleX(0);
+      animation: draw 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .dim-line .bar::before,
+    .dim-line .bar::after {
+      content: "";
+      position: absolute;
+      top: -3px;
+      width: 0; height: 0;
+      border-top: 3.5px solid transparent;
+      border-bottom: 3.5px solid transparent;
+    }
+    .dim-line .bar::before { left: 0; border-right: 7px solid var(--ink-3); }
+    .dim-line .bar::after { right: 0; border-left: 7px solid var(--ink-3); }
+    .dim:nth-child(1) .bar { animation-delay: 0.75s; }
+    .dim:nth-child(2) .bar { animation-delay: 0.87s; }
+    .dim:nth-child(3) .bar { animation-delay: 0.99s; }
+    @keyframes draw { to { transform: scaleX(1); } }
 
-    /* ---------- Products (placeholder) ---------- */
-    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    @media (max-width: 860px) { .product-grid { grid-template-columns: 1fr; } }
-    .product-ph {
-      border: 1px dashed #ddc2bc;
-      border-radius: var(--radius);
-      background: repeating-linear-gradient(135deg, var(--cream), var(--cream) 12px, #f5e9e5 12px, #f5e9e5 24px);
-      min-height: 200px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 28px;
-      color: var(--ink-soft);
+    .dim-note {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-2);
+      margin-top: 9px;
     }
-    .product-ph .badge {
-      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--brew); background: var(--bg-alt); border: 1px solid var(--line);
-      padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
-    }
-    .product-ph h3 { font-size: 1.25rem; color: var(--ink); }
-    .product-ph p { margin: 8px 0 0; font-size: 0.95rem; }
 
-    /* ---------- CTA ---------- */
-    .cta-band {
+    /* ---------- Hairline cell grid (parts list) ---------- */
+    .cells {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin-top: 44px;
+    }
+    @media (max-width: 900px) { .cells { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .cells { grid-template-columns: 1fr; } }
+
+    .cell {
+      background: var(--panel);
+      padding: 28px 26px 30px;
+      transition: background 0.15s ease;
+    }
+    .cell:hover { background: #fff; }
+    .cell h3 { font-size: 1.12rem; letter-spacing: 0.02em; margin-bottom: 10px; }
+    .cell p { color: var(--ink-2); font-size: 0.94rem; }
+
+    /* Balloon + leader line — inspection characteristics on a ballooned print. */
+    .balloon-row { display: flex; align-items: center; gap: 0; margin-bottom: 16px; }
+    .balloon {
+      flex: none;
+      width: 27px; height: 27px;
+      border: 1px solid var(--red);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--red);
+      background: var(--red-wash);
+    }
+    .leader { flex: 1; height: 1px; background: var(--line); }
+
+    /* ---------- Routing sheet (process) ---------- */
+    .router {
+      margin-top: 44px;
+      border: 1px solid var(--line);
+      list-style: none;
+      padding: 0;
+      counter-reset: none;
+    }
+    .router-head, .router li {
+      display: grid;
+      grid-template-columns: 92px 190px 1fr;
+      gap: 0 24px;
+      align-items: baseline;
+      padding: 18px 24px;
+    }
+    .router li.router-head {
       background: var(--ink);
-      color: var(--cream);
-      border-radius: 24px;
-      padding: 64px 48px;
-      text-align: center;
+      color: var(--sheet);
+      border-top: 0;
+      padding-top: 11px;
+      padding-bottom: 11px;
     }
-    .cta-band h2 { font-size: clamp(2rem, 4vw, 3rem); color: var(--cream); }
-    .cta-band p { color: #cdc1b0; max-width: 50ch; margin: 16px auto 32px; font-size: 1.1rem; }
-    .cta-band .btn { background: var(--brew); }
-    .cta-band .btn:hover { background: var(--brew-dark); }
+    .router-head span {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #b6bcc3;
+    }
+    .router li { border-top: 1px solid var(--line-soft); background: var(--panel); }
+    .router li:first-of-type { border-top: 0; }
+    .router li.router-head + li { border-top: 0; }
+    .op {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--red);
+    }
+    .router h3 { font-size: 1.12rem; letter-spacing: 0.03em; }
+    .router p { color: var(--ink-2); font-size: 0.94rem; }
+    @media (max-width: 780px) {
+      .router li.router-head { display: none; }
+      .router li { grid-template-columns: 78px 1fr; gap: 4px 20px; padding: 20px; }
+      .router li h3 { grid-column: 2; }
+      .router li p { grid-column: 2; }
+      .router li .op { grid-row: 1 / span 2; }
+    }
 
-    /* ---------- Footer ---------- */
-    footer {
-      padding: 56px 0 40px;
-      border-top: 1px solid var(--line);
+    /* ---------- Products ---------- */
+    .stamp {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--red);
+      border: 1px solid var(--red);
+      padding: 4px 9px;
+      transform: rotate(-1.8deg);
+      opacity: 0.85;
+    }
+    .cell.product { display: flex; flex-direction: column; gap: 16px; min-height: 208px; }
+    .cell.product .stamp { align-self: flex-start; }
+    .cell.product h3 { margin-bottom: 0; text-transform: none; letter-spacing: 0.01em; font-size: 1.2rem; }
+    .cell.product p { margin-top: -6px; }
+    .link-red {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      text-decoration: none;
+      border-bottom: 1px solid var(--red);
+      padding-bottom: 2px;
+    }
+    .link-red:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+    /* ---------- About — the one place the sheet goes quiet ---------- */
+    .note {
+      max-width: 68ch;
+      border-left: 2px solid var(--red);
+      padding-left: clamp(20px, 3vw, 34px);
       margin-top: 40px;
     }
-    .foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 20px;
-      color: var(--ink-soft);
-      font-size: 0.92rem;
+    .note p {
+      font-size: clamp(1.02rem, 1.5vw, 1.14rem);
+      line-height: 1.72;
+      color: var(--ink-2);
     }
-    .foot a { color: var(--ink-soft); text-decoration: none; }
-    .foot a:hover { color: var(--brew); }
-    .foot-links { display: flex; gap: 24px; }
+    .note p + p { margin-top: 20px; }
+
+    /* ---------- Contact ---------- */
+    .contact-block {
+      border: 1px solid var(--ink);
+      border-top-width: 4px;
+      background: var(--panel);
+      padding: clamp(36px, 5vw, 56px);
+      margin-top: 40px;
+    }
+    .contact-block h2 { font-size: clamp(1.9rem, 4.4vw, 3rem); margin-bottom: 16px; }
+    .contact-block p { color: var(--ink-2); max-width: 52ch; font-size: 1.02rem; }
+    .email {
+      display: inline-block;
+      margin-top: 30px;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(1.4rem, 3.6vw, 2.3rem);
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      color: var(--ink);
+      border-bottom: 2px solid var(--red);
+      padding-bottom: 3px;
+      transition: color 0.12s;
+    }
+    .email:hover { color: var(--red); }
+
+    /* ---------- Title block ---------- */
+    footer { border-top: 1px solid var(--line); }
+    .title-block {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 1px;
+      background: var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 820px) { .title-block { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 460px) { .title-block { grid-template-columns: 1fr; } }
+    .tb {
+      background: var(--sheet);
+      padding: 18px clamp(20px, 3vw, 26px) 20px;
+      min-height: 92px;
+    }
+    .tb .lbl {
+      display: block;
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 9px;
+    }
+    .tb .val { font-size: 0.9rem; color: var(--ink-2); }
+    .tb .val a { text-decoration: none; border-bottom: 1px solid var(--line); }
+    .tb .val a:hover { color: var(--red); border-bottom-color: var(--red); }
+    .tb-title .val {
+      font-family: var(--display);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .tb-title .sub { font-size: 0.86rem; color: var(--ink-2); margin-top: 4px; }
+    .tb-links { display: flex; flex-direction: column; gap: 5px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .scribed path { animation: none; stroke-dashoffset: 0; }
+      .dim-line .bar { animation: none; transform: scaleX(1); }
+    }
   </style>
 </head>
 <body>
+<div class="sheet">
+
   <header>
     <div class="wrap">
       <nav>
-        <a class="brand" href="#top">
-          <span class="mark">☕</span> sketchbrew
+        <a class="brand" href="#top" aria-label="sketchbrew, home">
+          <!-- Third-angle projection symbol -->
+          <svg width="26" height="16" viewBox="0 0 26 16" aria-hidden="true">
+            <g fill="none" stroke="#b0212a" stroke-width="1.2">
+              <path d="M1 3 L7 1.2 L7 14.8 L1 13 Z" />
+              <circle cx="18" cy="8" r="6.4" />
+              <circle cx="18" cy="8" r="2.6" />
+            </g>
+          </svg>
+          sketchbrew
         </a>
         <div class="nav-links">
           <a href="#services">Services</a>
@@ -297,11 +557,16 @@
   </header>
 
   <main id="top">
+
     <!-- Hero -->
     <section class="hero">
       <div class="wrap">
-        <span class="eyebrow">◦ Technology solutions for manufacturing</span>
-        <h1>Quality-driven software for the people who <em>make</em> things.</h1>
+        <p class="anno"><span class="tick">&#9670;</span> Technology solutions for manufacturing</p>
+        <h1>
+          Quality-driven software for the people who
+          <span class="scribed">make<svg viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.4 C38 3.9, 76 10.2, 116 5.4 S172 8.6, 198 3.6" /></svg></span>
+          things.
+        </h1>
         <p class="lead">
           sketchbrew builds technology for manufacturers — from the factory
           floor to the cloud. We pair real manufacturing experience with deep
@@ -310,52 +575,67 @@
         </p>
         <div class="hero-cta">
           <a class="btn" href="#contact">Book a free intro call</a>
-          <a class="btn ghost" href="#services">See how we help →</a>
+          <a class="btn-quiet" href="#services">See how we help &rarr;</a>
         </div>
-        <div class="proof">
-          <div><b>10+ yrs</b> of manufacturing support</div>
-          <div><b>ISO 9001</b> quality systems expertise</div>
-          <div><b>OT&nbsp;+&nbsp;IT</b> fluent, end to end</div>
+
+        <div class="dims">
+          <div class="dim">
+            <div class="dim-val">10+ yrs</div>
+            <div class="dim-line"><span class="ext"></span><span class="bar"></span><span class="ext"></span></div>
+            <div class="dim-note">of manufacturing support</div>
+          </div>
+          <div class="dim">
+            <div class="dim-val">ISO 9001</div>
+            <div class="dim-line"><span class="ext"></span><span class="bar"></span><span class="ext"></span></div>
+            <div class="dim-note">quality systems expertise</div>
+          </div>
+          <div class="dim">
+            <div class="dim-val">OT + IT</div>
+            <div class="dim-line"><span class="ext"></span><span class="bar"></span><span class="ext"></span></div>
+            <div class="dim-note">fluent, end to end</div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- Services -->
-    <section id="services">
+    <section class="sec" id="services">
+      <span class="zone" aria-hidden="true"><b>A</b>Services</span>
       <div class="wrap">
-        <div class="section-head">
-          <span class="kicker">What we do</span>
+        <div class="head">
+          <p class="anno"><span class="tick">&#9670;</span> What we do</p>
           <h2>Built for the floor, ready for the auditor.</h2>
           <p>We help manufacturers modernize how they run — connecting machines, data, and people without compromising on quality or compliance. Engage us for the whole journey or just the part you're stuck on.</p>
         </div>
-        <div class="grid">
-          <div class="card">
-            <div class="ico">🏭</div>
+
+        <div class="cells">
+          <div class="cell">
+            <div class="balloon-row"><span class="balloon">1</span><span class="leader"></span></div>
             <h3>Shop-Floor Software</h3>
-            <p>Custom MES, production tracking, and operator tools designed around how your line actually works — not a generic template.</p>
+            <p>Custom production tracking, and operator tools designed around how your line actually works — not a generic template.</p>
           </div>
-          <div class="card">
-            <div class="ico">🔌</div>
+          <div class="cell">
+            <div class="balloon-row"><span class="balloon">2</span><span class="leader"></span></div>
             <h3>OT / IT Integration</h3>
             <p>Connect PLCs, sensors, and machines to your ERP and cloud, so data flows from the floor to the front office in real time.</p>
           </div>
-          <div class="card">
-            <div class="ico">📋</div>
+          <div class="cell">
+            <div class="balloon-row"><span class="balloon">3</span><span class="leader"></span></div>
             <h3>ISO 9001 Excellence</h3>
             <p>Software that builds quality management into daily work — digital traceability, document control, and audit-ready records that keep you compliant and certification-ready.</p>
           </div>
-          <div class="card">
-            <div class="ico">📊</div>
+          <div class="cell">
+            <div class="balloon-row"><span class="balloon">4</span><span class="leader"></span></div>
             <h3>Data &amp; Analytics</h3>
             <p>Turn machine and process data into dashboards and OEE metrics that tell you what to fix and where you're losing money.</p>
           </div>
-          <div class="card">
-            <div class="ico">🤖</div>
+          <div class="cell">
+            <div class="balloon-row"><span class="balloon">5</span><span class="leader"></span></div>
             <h3>Automation &amp; AI</h3>
             <p>Practical automation and AI — from predictive maintenance to quality inspection — applied where it pays off on the line.</p>
           </div>
-          <div class="card">
-            <div class="ico">🧭</div>
+          <div class="cell">
+            <div class="balloon-row"><span class="balloon">6</span><span class="leader"></span></div>
             <h3>"Fractional" Quality Manager</h3>
             <p>Senior technical guidance on architecture, vendors, and quality trade-offs — without the full-time hire.</p>
           </div>
@@ -364,72 +644,80 @@
     </section>
 
     <!-- Products -->
-    <section id="products" class="alt">
+    <section class="sec" id="products">
+      <span class="zone" aria-hidden="true"><b>B</b>Products</span>
       <div class="wrap">
-        <div class="section-head">
-          <span class="kicker">Products</span>
+        <div class="head">
+          <p class="anno"><span class="tick">&#9670;</span> Products</p>
           <h2>Tools we're brewing.</h2>
           <p>Alongside client work, we're building our own products for manufacturers. They're on the way — check back soon.</p>
         </div>
-        <div class="product-grid">
-          <div class="product-ph">
-            <span class="badge">Coming soon</span>
+
+        <div class="cells">
+          <div class="cell product">
+            <span class="stamp">Coming soon</span>
             <h3>winston-qa</h3>
             <p>Track your measurement assets in the same system you use for inspections. Always know the status of your gage inventory.</p>
           </div>
-          <div class="product-ph">
-            <span class="badge">Coming soon</span>
+          <div class="cell product">
+            <span class="stamp">Coming soon</span>
             <h3>Project Diviner</h3>
             <p>Perform MTBF analysis on your electronic assemblies with just a BOM. Works using the Telcordia standard.</p>
           </div>
-          <div class="product-ph">
-            <span class="badge">In the works</span>
+          <div class="cell product">
+            <span class="stamp">In the works</span>
             <h3>Want early access?</h3>
-            <p><a href="mailto:joe@sketchbrew.com?subject=Early%20access" style="color:var(--brew);font-weight:600;text-decoration:none;">Get on the list →</a></p>
+            <p><a class="link-red" href="mailto:joe@sketchbrew.com?subject=Early%20access">Get on the list &rarr;</a></p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Process -->
-    <section id="process">
+    <section class="sec" id="process">
+      <span class="zone" aria-hidden="true"><b>C</b>Process</span>
       <div class="wrap">
-        <div class="section-head">
-          <span class="kicker">How we work</span>
+        <div class="head">
+          <p class="anno"><span class="tick">&#9670;</span> How we work</p>
           <h2>Sketch. Brew. Ship.</h2>
           <p>A simple loop that keeps things moving and keeps you in the room for every decision.</p>
         </div>
-        <div class="steps">
-          <div class="step">
-            <div class="num">01</div>
+
+        <ol class="router">
+          <li class="router-head" aria-hidden="true"><span>Op</span><span>Operation</span><span>Description</span></li>
+          <li>
+            <span class="op">OP 10</span>
             <h3>Sketch</h3>
             <p>We dig into the problem, map the idea, and agree on what "done" looks like.</p>
-          </div>
-          <div class="step">
-            <div class="num">02</div>
+          </li>
+          <li>
+            <span class="op">OP 20</span>
             <h3>Brew</h3>
             <p>Design and build in tight weekly cycles, with something to look at every Friday.</p>
-          </div>
-          <div class="step">
-            <div class="num">03</div>
+          </li>
+          <li>
+            <span class="op">OP 30</span>
             <h3>Ship</h3>
             <p>We launch to production, measure what matters, and harden the rough edges.</p>
-          </div>
-          <div class="step">
-            <div class="num">04</div>
+          </li>
+          <li>
+            <span class="op">OP 40</span>
             <h3>Iterate</h3>
             <p>Real usage drives the next round — we refine, extend, and hand off cleanly.</p>
-          </div>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
 
     <!-- About -->
-    <section id="about">
+    <section class="sec" id="about">
+      <span class="zone" aria-hidden="true"><b>D</b>About</span>
       <div class="wrap">
-        <div class="section-head">
-          <span class="kicker">Who we are</span>
+        <div class="head">
+          <p class="anno"><span class="tick">&#9670;</span> Who we are</p>
           <h2>We loved making things. We didn't love everything it took to make them.</h2>
+        </div>
+        <div class="note">
           <p>
             We spent over a decade in manufacturing, and we loved it — the
             craft, the machines, the satisfaction of building something real.
@@ -451,33 +739,63 @@
       </div>
     </section>
 
-    <!-- CTA -->
-    <section id="contact">
+    <!-- Contact -->
+    <section class="sec" id="contact">
+      <span class="zone" aria-hidden="true"><b>E</b>Contact</span>
       <div class="wrap">
-        <div class="cta-band">
+        <div class="contact-block">
           <h2>Got an idea worth brewing?</h2>
           <p>Tell us what you're building. We'll come back within a day with honest thoughts and a sketch of how we'd help.</p>
-          <a class="btn" href="mailto:joe@sketchbrew.com?subject=New%20project%20inquiry">joe@sketchbrew.com</a>
+          <a class="email" href="mailto:joe@sketchbrew.com?subject=New%20project%20inquiry">joe@sketchbrew.com</a>
         </div>
       </div>
     </section>
+
   </main>
 
   <footer>
-    <div class="wrap">
-      <div class="foot">
-        <div>© <span id="year"></span> sketchbrew — ideas, brewed into product.</div>
-        <div class="foot-links">
+    <div class="title-block">
+      <div class="tb tb-title">
+        <span class="lbl">Title</span>
+        <div class="val">sketchbrew</div>
+        <div class="sub">Ideas, brewed into product.</div>
+      </div>
+      <div class="tb">
+        <span class="lbl">Contact</span>
+        <div class="val"><a href="mailto:joe@sketchbrew.com">joe@sketchbrew.com</a></div>
+      </div>
+      <div class="tb">
+        <span class="lbl">Index</span>
+        <div class="val tb-links">
           <a href="#services">Services</a>
           <a href="#process">Process</a>
-          <a href="mailto:joe@sketchbrew.com">Contact</a>
         </div>
+      </div>
+      <div class="tb">
+        <span class="lbl">Sheet</span>
+        <div class="val">1 of 1 &nbsp;&middot;&nbsp; Rev A</div>
+        <div class="val">&copy; <span id="year"></span></div>
       </div>
     </div>
   </footer>
 
-  <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Margin zone marks track the section you're reading.
+  var sections = document.querySelectorAll(".sec");
+  if ("IntersectionObserver" in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        e.target.classList.toggle("in-view", e.isIntersecting);
+      });
+    }, { rootMargin: "-35% 0px -45% 0px" });
+    sections.forEach(function (s) { obs.observe(s); });
+  } else {
+    sections.forEach(function (s) { s.classList.add("in-view"); });
+  }
+</script>
 </body>
 </html>
