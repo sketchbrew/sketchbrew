@@ -427,6 +427,7 @@
     }
     .cell.product { display: flex; flex-direction: column; gap: 16px; min-height: 208px; }
     .cell.product .stamp { align-self: flex-start; }
+    .stamp.blank { visibility: hidden; }
     .cell.product h3 { margin-bottom: 0; text-transform: none; letter-spacing: 0.01em; font-size: 1.2rem; }
     .cell.product p { margin-top: -6px; }
     .link-red {
@@ -650,12 +651,12 @@
         <div class="head">
           <p class="anno"><span class="tick">&#9670;</span> Products</p>
           <h2>Tools we're brewing.</h2>
-          <p>Alongside client work, we're building our own products for manufacturers. They're on the way, check back soon.</p>
+          <p>Alongside client work, we're building our own products for manufacturers. More tools are always on the way, so keep checking back!</p>
         </div>
 
         <div class="cells">
           <div class="cell product">
-            <span class="stamp">In Beta</span>
+            <span class="stamp blank" aria-hidden="true">&nbsp;</span>
             <h3>winston-qa</h3>
             <p>Holistic tracking across the entire gage lifecycle, from initial qualification to calibration.</p>
             <p><a class="link-red" href="https://winston-qa.com">Check it out!</a></p>
